@@ -1,0 +1,5 @@
+(executable
+ (public_name diffusion_gemma)
+ (package diffusion-gemma-ocaml)
+ (name main)
+ (libraries diffusion_gemma torch))

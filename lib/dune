@@ -1,0 +1,4 @@
+(library
+ (name diffusion_gemma)
+ (public_name diffusion-gemma-ocaml)
+ (libraries torch))
