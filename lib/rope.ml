@@ -42,13 +42,14 @@ let create ?(device = Device.Cpu) ?(theta = 10000.0) ~head_dim ~max_seq_len () =
       in
       { cos; sin; head_dim; max_seq_len })
 
-let of_config ?device (cfg : Config.t) =
+let of_config ?device ?max_seq_len (cfg : Config.t) =
   Config.validate cfg;
+  let max_seq_len = Option.value max_seq_len ~default:cfg.canvas_len in
   create
     ?device
     ~theta:cfg.rope_theta
     ~head_dim:(Config.head_dim cfg)
-    ~max_seq_len:cfg.canvas_len
+    ~max_seq_len
     ()
 
 let apply ?(offset = 0) t x =
